@@ -1,6 +1,6 @@
 # ![CaneGuide — local vibration alerts and spoken scene descriptions](docs/caneguide.svg)
 
-[English](#english) | [Türkçe](#türkçe)　·　[Tests & benchmarks](docs/TEST_AND_BENCHMARKS.md)　·　[Firmware](firmware/CaneGuide_Main)　·　[FastAPI](app/main.py)
+[English](#english) | [Türkçe](#türkçe)　·　[Wiring / Şema](docs/wiring.svg)　·　[Tests & benchmarks](docs/TEST_AND_BENCHMARKS.md)　·　[Firmware](firmware/CaneGuide_Main)　·　[FastAPI](app/main.py)
 
 ![ESP32-S3](https://img.shields.io/badge/ESP32--S3-N16R8-12635d?logo=espressif&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Python-00786f?logo=fastapi&logoColor=white)
@@ -57,7 +57,21 @@ ESP32-S3 N16R8
 
 ### Hardware and wiring
 
-The [pin map](firmware/CaneGuide_Main/config.h) targets an **ESP32-S3 N16R8** with PSRAM enabled.
+The **ESP32-S3 N16R8** uses separate interfaces for the camera, microphone and speaker. The distance sensor and OLED share one I²C bus. The diagram follows the [firmware pin map](firmware/CaneGuide_Main/config.h). Match the GPIO labels on your board regardless of connector order.
+
+![CaneGuide wiring reference showing the camera, microphone, amplifier, shared I²C bus, push button and BC337 motor driver connected to the ESP32-S3](docs/wiring.svg)
+
+[Open the full-size vector diagram](docs/wiring.svg) · Arrows show signal direction. Solid dots mark junctions. Wires that cross at a bridge are separate.
+
+<details>
+<summary><strong>Electrical notes and reference circuit</strong></summary>
+
+- **Power.** The diagram assumes a common ground for the ESP32, modules and motor supply. Check each board's supply and logic levels before wiring. The power distribution and component values have not been verified against the physical prototype.
+- **Motor.** The dashed section shows a [reference driver](https://docs.arduino.cc/learn/electronics/transistor-motor-control/). GPIO 47 drives the [BC337](https://www.onsemi.com/pdf/datasheet/bc337-fsc-d.pdf) through a base resistor. The flyback diode sits across the motor with its cathode (K) at the positive supply.
+- **Audio.** Connect the speaker between the [MAX98357A outputs](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf#page=30). Neither speaker lead goes to ground. The microphone uses GPIO 3, 45 and 46. Check their levels at reset because the [ESP32-S3 samples these pins at startup](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#strapping-pins).
+- **Button and camera.** The normally open button connects GPIO 14 to ground when pressed. The ESP32 provides the pull-up. The firmware assigns no GPIO to camera PWDN or RESET.
+
+</details>
 
 | Component | Function | ESP32-S3 GPIO |
 | --- | --- | --- |
@@ -153,7 +167,21 @@ ESP32-S3 N16R8
 
 ### Donanım ve bağlantılar
 
-[Pin eşlemesi](firmware/CaneGuide_Main/config.h), PSRAM etkinleştirilmiş **ESP32-S3 N16R8** kartı içindir.
+**ESP32-S3 N16R8** kamera, mikrofon ve hoparlör için ayrı arayüzler kullanır. Mesafe sensörü ve OLED ekran aynı I²C hattını paylaşır. Şema [ana yazılımdaki pin eşlemesine](firmware/CaneGuide_Main/config.h) dayanır. GPIO numaraları kart üzerindeki fiziksel pin sırasını göstermez.
+
+![ESP32-S3 ile kamera, mikrofon, amfi, ortak I²C hattı, düğme ve BC337 motor sürücüsünün bağlantılarını gösteren CaneGuide referans şeması](docs/wiring.svg)
+
+[Vektörel şemayı tam boy aç](docs/wiring.svg) · Oklar sinyal yönünü, dolu noktalar elektriksel birleşimleri gösterir. Köprüyle kesişen hatlar birbirine bağlı değildir.
+
+<details>
+<summary><strong>Elektrik bağlantıları ve referans devre</strong></summary>
+
+- **Besleme.** Şemada ESP32, modüller ve motor beslemesi için ortak toprak varsayılmıştır. Bağlantıdan önce her kartın besleme ve lojik seviyelerini kontrol edin. Güç dağıtımı ve bileşen değerleri fiziksel prototip üzerinde henüz doğrulanmadı.
+- **Motor.** Kesikli çerçeve [örnek sürücü devresini](https://docs.arduino.cc/learn/electronics/transistor-motor-control/) gösterir. GPIO 47, [BC337](https://www.onsemi.com/pdf/datasheet/bc337-fsc-d.pdf) transistörünü baz direnci üzerinden sürer. Motora paralel koruma diyodunun katodu (K) beslemenin artı ucuna bağlanır.
+- **Ses.** Hoparlörü [MAX98357A çıkışlarının](https://www.analog.com/media/en/technical-documentation/data-sheets/MAX98357A-MAX98357B.pdf#page=30) arasına bağlayın. Hoparlörün iki ucu da topraktan ayrı kalır. Mikrofonun kullandığı GPIO 3, 45 ve 46, [ESP32-S3 açılırken okunan pinlerdir](https://docs.espressif.com/projects/esp-hardware-design-guidelines/en/latest/esp32s3/schematic-checklist.html#strapping-pins). Sıfırlama sırasında bu pinlerin seviyelerini kontrol edin.
+- **Düğme ve kamera.** Normalde açık olan düğme, basıldığında GPIO 14’ü toprağa bağlar. ESP32’nin dahili pull-up direnci kullanılır. Yazılımda kameranın PWDN ve RESET uçlarına GPIO atanmamıştır.
+
+</details>
 
 | Bileşen | Görevi | ESP32-S3 GPIO |
 | --- | --- | --- |
