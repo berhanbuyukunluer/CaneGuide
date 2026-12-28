@@ -1,0 +1,36 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+**/secrets.h
+*.pem
+*.key
+*.bin
+
+# Python and temporary files
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.tmp
+*.temp
+*.log
+*.bak
+*~
+
+# Local databases and captured media
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+/data/audio/
+debug_audio/
+debug_frames/
+*.wav
+*.jpg
+!docs/**/*.jpg
+
+# Local IDE state
+.theia/

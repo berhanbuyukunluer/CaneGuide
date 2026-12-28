@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="308" viewBox="0 0 1200 308" role="img" aria-labelledby="title desc">
+  <title id="title">CaneGuide</title>
+  <desc id="desc">An illustrated cane senses a nearby step. Short pulses at the grip represent vibration, while a waveform represents speech.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2="0.2">
+      <stop stop-color="#091c31"/>
+      <stop offset="1" stop-color="#0c3744"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.25" fill="#9be4e8" opacity=".24"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="#091c31"/>
+      <stop offset=".56" stop-color="#091c31" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="308" rx="22" fill="url(#sky)"/>
+  <rect x="24" y="20" width="1152" height="268" fill="url(#grid)"/>
+  <rect width="1200" height="308" rx="22" fill="url(#fade)"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="66" y="67" fill="#73e8d1" font-size="17" font-weight="700" letter-spacing="3.6">ESP32-S3  /  ASSISTIVE TECH</text>
+    <text x="60" y="164" fill="#f6faff" font-size="99" font-weight="700" letter-spacing="-4">Cane<tspan fill="#73e8d1">Guide</tspan></text>
+    <g fill="#e2f0f7" font-size="25">
+      <text x="66" y="217">Feel nearby obstacles. Ask about the scene.</text>
+      <text x="66" y="254" fill="#adcedc">Yakındaki engelleri hisset. Çevreni sor.</text>
+    </g>
+  </g>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <path d="M654 260 H1015 V180 H1092 V100 H1160 V260Z" fill="#16465a"/>
+    <path d="M654 260 H1015 V180 H1092 V100 H1160" fill="none" stroke="#719caf" stroke-width="3"/>
+    <path d="M1015 180 H1092 M1092 100 H1160" stroke="#ffd077" stroke-width="5"/>
+    <path d="M704 260 H888" stroke="#367181" stroke-width="3" stroke-dasharray="4 12"/>
+    <g transform="translate(744 50) rotate(-41)">
+      <path d="M0 51 V266" stroke="#ecf9fc" stroke-width="15"/>
+      <path d="M0 200 V257" stroke="#ff7a65" stroke-width="15"/>
+      <path d="M0 258 V272" stroke="#a1c0d3" stroke-width="20"/>
+      <path d="M0 144 V150 M0 188 V192" stroke="#80b2c3" stroke-width="16"/>
+      <rect x="-17" y="-11" width="34" height="94" rx="16" fill="#102639" stroke="#c5e9f3" stroke-width="3"/>
+      <path d="M-9 9 H9 M-9 20 H9 M-9 31 H9 M-9 42 H9" stroke="#4a7686" stroke-width="3"/>
+      <circle cy="60" r="7" fill="#73e8d1"/>
+      <rect x="-17" y="85" width="34" height="40" rx="9" fill="#163f52" stroke="#c5e9f3" stroke-width="3"/>
+      <circle cy="105" r="10" fill="#071c2b" stroke="#73e8d1" stroke-width="3"/>
+      <circle cx="3" cy="102" r="3.5" fill="#e4fffd"/>
+      <path d="M-31 10 Q-42 27 -31 44 M-43 2 Q-61 27 -43 52 M31 10 Q42 27 31 44 M43 2 Q61 27 43 52" fill="none" stroke="#ffd077" stroke-width="4"/>
+    </g>
+    <g fill="none" stroke="#73e8d1">
+      <path d="M862 125 Q889 144 883 177 M894 116 Q931 146 923 191 M928 107 Q972 146 963 205" stroke-width="5"/>
+      <path d="M890 52 H922 M934 44 V60 M946 30 V74 M958 39 V65 M970 24 V80 M982 33 V71 M994 42 V62 M1006 47 V57 M1018 52 H1050" stroke-width="5"/>
+    </g>
+  </g>
+</svg>
